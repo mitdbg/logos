@@ -523,7 +523,11 @@ class Drain:  # pylint: disable=too-many-instance-attributes, too-few-public-met
             lambda x: self.logdf[x].notna().sum()
         )
         parsed_variables["Preceding 3 tokens"] = parsed_variables["Name"].map(
-            lambda x: Drain._preceding_3(self.parsed_templates, x)
+            lambda x: (
+                []
+                if x in self.rex
+                else Drain._preceding_3(self.parsed_templates, x)
+            )
         )
         parsed_variables["Examples"] = parsed_variables["Name"].map(
             lambda x: self.logdf[x]
